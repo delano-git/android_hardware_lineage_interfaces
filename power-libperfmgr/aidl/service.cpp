@@ -22,6 +22,7 @@
 #include <android/binder_manager.h>
 #include <android/binder_process.h>
 #include <processgroup/processgroup.h>
+#include <signal.h>
 #include <perfmgr/HintManager.h>
 
 #include <thread>
@@ -42,6 +43,7 @@ constexpr std::string_view kPowerHalInitProp("vendor.powerhal.init");
 int main() {
     android::base::SetDefaultTag(LOG_TAG);
     android::base::SetMinimumLogSeverity(android::base::INFO);
+    signal(SIGPIPE, SIG_IGN);
     // Parse config but do not start the looper
     HintManager *hm = HintManager::GetInstance();
     if (!hm) {
